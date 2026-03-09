@@ -87,6 +87,20 @@ export class OverworldScene extends Phaser.Scene {
 
     // HUD
     this.createHUD();
+
+    // Menu keys
+    if (this.input.keyboard) {
+      this.input.keyboard.on('keydown-P', () => {
+        if (!this.transitioning && this.playerEnabled) {
+          this.openPartyMenu();
+        }
+      });
+      this.input.keyboard.on('keydown-ENTER', () => {
+        if (!this.transitioning && this.playerEnabled) {
+          this.openPartyMenu();
+        }
+      });
+    }
   }
 
   update(_time: number, delta: number): void {
@@ -105,6 +119,23 @@ export class OverworldScene extends Phaser.Scene {
         gameStore.getState().addPokemonToParty(starter);
       }
     }
+  }
+
+  private openPartyMenu(): void {
+    this.player.setEnabled(false);
+    gameStore.getState().setPlayerPosition(
+      this.player.getTileX(),
+      this.player.getTileY(),
+      this.currentMapKey
+    );
+    this.scene.start('PartyScene', {
+      returnScene: 'OverworldScene',
+      returnData: {
+        map: this.currentMapKey,
+        playerX: this.player.getTileX(),
+        playerY: this.player.getTileY(),
+      },
+    });
   }
 
   private handleEncounterStep(): void {
@@ -197,7 +228,7 @@ export class OverworldScene extends Phaser.Scene {
       const state = gameStore.getState();
       const lead = state.party[0];
       if (lead) {
-        this.partyText.setText(`${lead.name} Lv${lead.level} HP:${lead.stats.hp}/${lead.stats.maxHp}`);
+        this.partyText.setText(`${lead.name} Lv${lead.level} HP:${lead.stats.hp}/${lead.stats.maxHp}  [P:Party]`);
       }
     }
   }

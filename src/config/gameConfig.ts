@@ -4,6 +4,7 @@ import { BootScene } from '../scenes/BootScene';
 import { TitleScene } from '../scenes/TitleScene';
 import { OverworldScene } from '../scenes/OverworldScene';
 import { BattleScene } from '../scenes/BattleScene';
+import { PartyScene } from '../scenes/PartyScene';
 
 export const gameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -30,5 +31,5 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
       debug: false,
     },
   },
-  scene: [BootScene, TitleScene, OverworldScene, BattleScene],
+  scene: [BootScene, TitleScene, OverworldScene, BattleScene, PartyScene],
 };
